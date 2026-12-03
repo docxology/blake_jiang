@@ -129,8 +129,8 @@ def render_precision_phase(output_path: Path, dark: bool = False) -> None:
     ax.text(
         0.5,
         -0.12,
-        "Each trajectory is 10 steps of precision-weighted Bayesian update on a fixed evidence stream.\n"
-        "Newton's Sleep stays anchored to the prior; Cleansed Doors converges to the evidence mean within a few updates.",
+        "Each trajectory uses 10 observations with the same mean and precision.\n"
+        "Higher prior precision slows the movement of the posterior mean toward the evidence mean.",
         ha="center",
         va="top",
         transform=ax.transAxes,

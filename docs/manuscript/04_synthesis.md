@@ -58,67 +58,60 @@ The compressed apparatus above is metaphorical until it is grounded in the varia
 
 An Active Inference agent maintains a generative model $p(o, s) = p(o \mid s)\, p(s)$ over observations $o$ and hidden states $s$, together with an approximate posterior $q(s)$ that is updated to minimize the *variational free energy*
 
-\begin{equation}
-\label{eq:free-energy}
+$$
 F[q] \;=\; \mathrm{D}_{\mathrm{KL}}\!\left[q(s) \,\Vert\, p(s \mid o)\right] - \log p(o).
-\end{equation}
+$$ {#eq:free-energy}
 
 Free energy is an upper bound on surprise $-\log p(o)$; minimizing $F$ tightens the bound while updating beliefs to match evidence. The agent acts to bring future observations into agreement with predicted observations under its generative model — perception and action are two faces of the same variational problem.
 
 The decomposition that matters here is
 
-\begin{equation}
-\label{eq:fe-decomp}
-F[q] \;=\; \underbrace{\mathbb{E}_{q}\!\left[-\log p(o \mid s)\right]}_{\text{accuracy term}} \;+\; \underbrace{\mathrm{D}_{\mathrm{KL}}\!\left[q(s) \,\Vert\, p(s)\right]}_{\text{complexity term}}.
-\end{equation}
+$$
+F[q] \;=\; \underbrace{\mathbb{E}_{q}\!\left[-\log p(o \mid s)\right]}_{\text{negative accuracy}} \;+\; \underbrace{\mathrm{D}_{\mathrm{KL}}\!\left[q(s) \,\Vert\, p(s)\right]}_{\text{complexity}}.
+$$ {#eq:fe-decomp}
 
-The accuracy term penalizes mismatch between predicted and observed sensory states; the complexity term penalizes posterior divergence from the prior. One reading of *Newton's Sleep* available within this framework is the regime in which the complexity term dominates: the prior $p(s)$ has been given so much precision that the posterior $q(s)$ is dragged toward it irrespective of what $o$ contains, the accuracy term grows large, and the agent cannot reduce free energy by updating $q$ because the prior's precision penalises every deviation. Whether Blake intended anything like this parameter-level claim is, of course, a separate question; the present essay treats the mapping as a functional analogy.
+The negative accuracy term penalizes poor fit to the observation. The complexity term penalizes posterior divergence from the prior. In the Gaussian example, increasing prior precision raises the complexity cost of a given change in the mean. At the free-energy minimum, the posterior mean moves toward the observation by a smaller amount when prior precision is high relative to sensory precision. That weak response to evidence is the formal analogue of *Newton's Sleep* in this essay.
 
 Precision is the inverse-variance parameter of each Gaussian factor in the model. Writing $\pi_p$ for prior precision and $\pi_o$ for sensory precision, the posterior precision in a single-step Gaussian inference is
 
-\begin{equation}
-\label{eq:posterior}
+$$
 \pi_{q} \;=\; \pi_p \,+\, \pi_o, \qquad \mu_{q} \;=\; \frac{\pi_p \,\mu_p \,+\, \pi_o \,\mu_o}{\pi_p \,+\, \pi_o}.
-\end{equation}
+$$ {#eq:posterior}
 
-The posterior mean is a precision-weighted average of prior and evidence. The regime $\pi_p \gg \pi_o$, in which $\mu_{q} \approx \mu_p$ regardless of evidence, is one possible operationalisation of *pathological prior dominance*. A multi-channel generalisation distributes precision across several inference channels — corresponding, in the reading offered here, to the four Zoas — so that no single channel's precision exceeds the others by more than a small constant factor.
+The posterior mean is a precision-weighted average of prior and evidence. When $\pi_p \gg \pi_o$, each update moves the mean by a small fraction of the gap between $\mu_p$ and $\mu_o$. This is one possible operationalisation of *pathological prior dominance*. A multi-channel generalisation compares the distribution of precision across several inference channels, corresponding in this reading to the four Zoas.
 
-The Newton's-Sleep metric used in the precision-dynamics analysis (Figure 4) operationalises this by
+The Newton's-Sleep metric used in the precision-dynamics analysis is
 
-\begin{equation}
-\label{eq:newtons-sleep}
+$$
 \mathcal{N} \;=\; \frac{\pi_{\text{Urizen}}}{\pi_{\text{Luvah}} + \pi_{\text{Tharmas}} + \pi_{\text{Urthona}}},
-\end{equation}
+$$ {#eq:newtons-sleep}
 
 with $\mathcal{N} \gg 1$ corresponding to Single Vision and $\mathcal{N} \approx 1/3$ (all four channels carrying equal precision) corresponding to Fourfold Eden. The *fourfold-balance entropy* is the Shannon entropy of the precision distribution across the four channels in nats,
 
-\begin{equation}
-\label{eq:fourfold-entropy}
+$$
 \mathcal{H} \;=\; -\!\!\!\sum_{k \in \{U,L,T,O\}} \!\! p_k \log p_k, \qquad p_k \;=\; \frac{\pi_k}{\sum_{j} \pi_j},
-\end{equation}
+$$ {#eq:fourfold-entropy}
 
 with maximum $\log 4 \approx 1.386$ when all four channels carry equal precision. The *cleansed-doors score*
 
-\begin{equation}
-\label{eq:cleansed-doors}
+$$
 \mathcal{C} \;=\; \frac{\mathcal{H}}{\log 4}\,(1 - p_U)
-\end{equation}
+$$ {#eq:cleansed-doors}
 
-combines the entropy term with a non-rigidity term penalising prior-channel dominance; $\mathcal{C} \in [0, 1]$, attaining its observed maximum of $3/4$ when all four channels carry equal weight (the simplex constraint forbids the higher abstract limit at vanishing prior share).
+combines normalised entropy with a factor that penalises prior-channel dominance. Equal precision gives $\mathcal{C} = 0.75$. Threefold Beulah has slightly lower entropy and a smaller prior share, yielding the highest score among these four regimes at about $0.794$.
 
-![Three metrics across four canonical precision regimes. Newton's-Sleep ratio (top), fourfold-balance entropy (middle, dashed line marks the $\log 4$ maximum), and cleansed-doors score (bottom, bounded in [0, 1]). The same total precision budget produces qualitatively different cognitive regimes depending on its distribution across the four Zoas.](../../output/figures/precision_dynamics_light.png){ width=95% }
+![Three metrics across four canonical precision regimes. Newton's-Sleep ratio (left), fourfold-balance entropy (centre, dashed line marks the $\log 4$ maximum), and cleansed-doors score (right, bounded in [0, 1]).](../../output/figures/precision_dynamics_light.png){ width=95% }
 
-![Belief trajectories under three prior-precision regimes, all converging on the same evidence stream ($\mu_o = 5$, $\pi_o = 1$). Under Newton's Sleep ($\pi_p = 8$) the posterior remains anchored to the prior mean ($\mu_p = 0$); under twofold parity ($\pi_p = 1$) the posterior steadily converges to the evidence; under Cleansed Doors ($\pi_p = 0.25$) the posterior reaches the evidence within two updates.](../../output/figures/precision_phase_light.png){ width=85% }
+![Belief trajectories under three prior-precision regimes, each starting at $\mu_p = 0$ and receiving ten observations with $\mu_o = 5$ and $\pi_o = 1$. Under Newton's Sleep ($\pi_p = 8$), the posterior mean reaches about 2.78 after ten updates. Under twofold parity ($\pi_p = 1$), it reaches about 4.55. Under Cleansed Doors ($\pi_p = 0.25$), it reaches about 4.44 after two updates and 4.88 after ten.](../../output/figures/precision_phase_light.png){ width=85% }
 
-These quantities make the proposed convergence checkable rather than merely rhetorical. In the canonical precision palette of the source code [`generative_model.canonical_regimes`], the *Newton's Sleep* configuration produces $\mathcal{N} = 4.0$, $\mathcal{H} \approx 0.78$ nats, $\mathcal{C} \approx 0.099$; the *Fourfold Eden* configuration produces $\mathcal{N} \approx 0.33$, $\mathcal{H} = \log 4$, $\mathcal{C} = 0.75$. The same total precision budget, distributed differently across the four channels, yields qualitatively different inferential regimes. This is not a measurement of Blake — Blake had no posterior distributions to allocate. It is a demonstration that the architectural distinction his vocabulary names has a clean quantitative counterpart in precision allocation, and that the difference between Single Vision and Fourfold Eden, in this framing, is a difference of *how* a system distributes its inferential confidence rather than *how much* of it the system has.
+In `generative_model.canonical_regimes`, the *Newton's Sleep* configuration produces $\mathcal{N} = 4.0$, $\mathcal{H} \approx 0.708$ nats, and $\mathcal{C} \approx 0.102$. The *Fourfold Eden* configuration produces $\mathcal{N} \approx 0.33$, $\mathcal{H} = \log 4$, and $\mathcal{C} = 0.75$. Both configurations allocate a total of 10 across the four channels. This comparison illustrates how the distribution of inferential confidence can give a quantitative counterpart to the distinction between Single Vision and Fourfold Eden.
 
-The multi-agent extension — central to the cooperation off-ramp developed in the next chapter — generalises this to a network of agents, each with its own generative model and Markov blanket, exchanging belief updates through joint-posterior protocols. The consensus rule used in the cooperation analysis is the precision-weighted Gaussian product,
+The multi-agent extension — central to the cooperation off-ramp developed in the next chapter — generalises this to a network of agents, each with its own generative model and Markov blanket. To illustrate precision weighting across agents, the cooperation analysis uses a Gaussian product to pool beliefs,
 
-\begin{equation}
-\label{eq:consensus}
+$$
 \mu_{\text{cons}} \;=\; \frac{\sum_i \pi_i\, \mu_i}{\sum_i \pi_i}, \qquad \pi_{\text{cons}} \;=\; \sum_i \pi_i,
-\end{equation}
+$$ {#eq:consensus}
 
-in which $N$ agents with beliefs $(\mu_i, \pi_i)$ pool their posteriors. The architectural diagnosis carries over without alteration: a multi-agent network in which one agent's precision dominates the others' instantiates Single Vision at the network level, regardless of how individually well-balanced each agent's internal precision allocation is. Fourfold restoration at the network level requires precision balance both within and across agents [@friston_multiagent; @hipolito_multiagent; @heins_pymdp].
+in which $N$ agents with Gaussian beliefs $(\mu_i, \pi_i)$ contribute to the pooled mean in proportion to their precision. Interpreting the result as a joint posterior requires an account of any priors or evidence the agents share. When one agent has most of the pooled precision, the pooled mean stays close to that agent's belief for fixed differences among the means. This is the network-level analogue of Single Vision in the cooperation analysis [@friston_multiagent; @hipolito_multiagent; @heins_pymdp].
 
 The next chapter deploys this compressed apparatus against Jiang's specific claims.

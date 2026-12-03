@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from projects.blake_jiang.src.manuscript import ManuscriptBuilder
 
 
@@ -40,6 +42,23 @@ def test_builder_metrics_are_ordered_by_health() -> None:
     assert data["newtons_sleep_metric_at_sleep"] > data["newtons_sleep_metric_at_eden"]
     # Eden cleansed-doors score strictly greater than Sleep score
     assert data["cleansed_doors_score_at_eden"] > data["cleansed_doors_score_at_sleep"]
+
+
+def test_builder_reports_the_manuscript_precision_metrics() -> None:
+    data = ManuscriptBuilder().generate_injection_data()
+    regimes = {row["regime"]: row for row in data["regimes"]}
+    sleep = regimes["newtons_sleep"]
+    beulah = regimes["threefold_beulah"]
+    eden = regimes["fourfold_eden"]
+
+    assert sleep["newtons_sleep_metric"] == 4.0
+    assert sleep["fourfold_balance_nats"] == pytest.approx(0.708, abs=0.0005)
+    assert sleep["cleansed_doors_score"] == pytest.approx(0.102, abs=0.0005)
+    assert beulah["cleansed_doors_score"] == pytest.approx(0.794, abs=0.0005)
+    assert eden["cleansed_doors_score"] == pytest.approx(0.75, abs=0.0005)
+    assert beulah["cleansed_doors_score"] == max(
+        row["cleansed_doors_score"] for row in regimes.values()
+    )
 
 
 def test_builder_includes_four_regime_rows() -> None:
