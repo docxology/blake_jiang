@@ -113,10 +113,9 @@ def cleansed_doors_score(alloc: PrecisionAllocation) -> float:
 
     score = fourfold_balance / log 4 * (1 - prior_share)
 
-    Equals 1.0 only in the impossible limit of perfectly balanced precision
-    with zero prior share, which the simplex constraint forbids; in practice
-    the maximum is attained when every Zoa carries equal weight, yielding
-    ``(1) * (3/4) = 0.75``.
+    Equal precision yields 0.75 and maximizes the entropy component.
+    The score also rewards a smaller prior share, so an allocation such
+    as canonical Threefold Beulah can score higher.
     """
     max_h = log(4.0)
     prior_share = alloc.as_distribution()[0]
@@ -246,9 +245,10 @@ def variational_free_energy(
 
         F[q] = E_q[-log p(o | s)]  +  D_KL(q(s) || p(s))
 
-    The first (accuracy) term penalises mismatch between predicted and observed
-    sensory states. The second (complexity) term is the KL divergence between
-    posterior and prior — exactly what dominates under pathological prior dominance.
+    The first term is the negative accuracy, which penalises poor fit to the
+    observation. The second term is the KL divergence between posterior and
+    prior. For a fixed posterior variance, higher prior precision raises the
+    complexity cost of moving the posterior mean away from the prior mean.
 
     For 1-D Gaussians with ``p(o | s) = N(o; s, 1 / precision_o)`` and approximate
     posterior ``q(s) = N(s; mu_q, 1 / precision_q)``, the expected negative
@@ -287,10 +287,9 @@ def simulate_belief_trajectory(
 ) -> list[GaussianBelief]:
     """Iteratively apply the precision-weighted update.
 
-    Used to visualise how posterior beliefs evolve under repeated evidence under
-    different prior-precision regimes (figure: precision_phase). The trajectory
-    converges to a posterior whose precision grows linearly with ``steps`` and
-    whose mean approaches a precision-weighted average of prior and evidence.
+    Each step adds a separate observation with the same mean and precision.
+    Posterior precision grows linearly with ``steps`` and the posterior mean
+    approaches the evidence mean.
     """
     if steps < 1:
         raise ValueError(f"steps must be >= 1; got {steps}.")
