@@ -17,8 +17,7 @@ The paper triangulates three voices on a single architectural question — *what
 
 ## Exclusions
 
-- **Jiang's conspiratorial genealogies** (Illuminati, Sabbateans, etc.) are bracketed; their factual adequacy is not assessed here. §6 explicitly separates Jiang's defensible structural claims from this scaffolding.
-- **Jiang's claims about Israel/Gaza** are documented by Wikipedia as antisemitic; they are noted in §6 as a reason for caution and are not invoked elsewhere.
+- The [critical assessment](manuscript/07_critical_assessment.md#jiangs-lecture-corpus-is-a-speculative-source-not-a-scholarly-one) treats Jiang's lectures as speculative commentary. The analysis is limited to his structural claims about AI.
 - **Friston's full mathematical apparatus** is not derived; the paper uses Active Inference vocabulary at the level required for the convergence argument and points to Parr/Pezzulo/Friston (2022) for full treatment.
 - **Hard claims that one tradition vindicates or completes another** — we follow Friedman's "Glass Bead Game" framing: synthetic juxtaposition rather than reduction.
 
@@ -31,4 +30,4 @@ The paper claims **structural convergence**, not equivalence. The three voices r
 - Blake quotations are cross-referenced with the William Blake Archive and canonical editions (Erdman ed., *Complete Poetry and Prose of William Blake*, rev. ed. 1988).
 - Jiang quotations carry verbatim timestamps from the transcript or interview; we preserve the lecture's spoken-English phrasing without smoothing.
 - Friedman quotations are cited to the Zenodo DOI and the section / paragraph within.
-- Numerical metrics in §6 (e.g., Newton's-Sleep ratios, cleansed-doors scores) are reproducible from `src/generative_model.py`.
+- The precision metrics in the [formal synthesis](manuscript/04_synthesis.md#mathematical-formalism-newtons-sleep-as-precision-misallocation) and [numerical illustration](manuscript/07_critical_assessment.md#a-numerical-illustration) are reproducible from [the generative model](../src/generative_model.py).
