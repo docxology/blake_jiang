@@ -1,5 +1,7 @@
 # Blake, Jiang, and the Architecture of Intelligence
 
+**Publication:** Blake, Jiang, and the Architecture of Intelligence — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.18600041](https://doi.org/10.5281/zenodo.18600041) · [Cite this work](CITATION.cff)
+
 **A rapid-publication, AI-augmented scholarly response to Professor Jiang Xueqin's *Game Theory #24: The AI Apocalypse* (12 May 2026), triangulating Jiang's contemporary commentary on artificial intelligence with William Blake's perceptual diagnostics of the 1790s and Karl Friston's Active Inference framework.**
 
 > ⚠️ **A note on form.** This paper is an experiment in rapid AI-augmented scholarly publication with society-in-the-loop. It was drafted on 12 May 2026 in response to a YouTube lecture published the same day. The drafting process used contemporary AI assistance for transcript research, structural mapping, formal derivation, and figure rendering, while editorial judgment, quotation provenance, scholarly framing, and the final synthetic argument remained with the author. The methodology is not standard peer-reviewed scholarship; it is an attempt to see what becomes available when publication latency is collapsed from months to hours. Readers are invited to read in that spirit: a working draft, posted in the open, inviting correction.
