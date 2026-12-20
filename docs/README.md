@@ -4,6 +4,7 @@
   and publication settings.
 - [Development and rendering](development.md) for installing, testing,
   generating figures, and reproducing the current PDF and HTML.
+- [Documentation assets](assets/README.md) for the tracked overview diagram.
 - [Methodology](methodology.md) for the scope and limits of the comparison.
 - [Quotation provenance](quotation_provenance.md) for the sources behind the
   quotation registry.
