@@ -14,6 +14,7 @@ implementation and test fixtures with their own modules.
 | `README.md` | Documentation index. |
 | `development.md` | Standalone checks and pinned manuscript rendering. |
 | `manuscript/` | Canonical manuscript source and render inputs. |
+| [`api/`](api/README.md) | Python interfaces, commands, and generated outputs. |
 | [`assets/`](assets/README.md) | Tracked overview diagram and maintenance guidance. |
 
 Add a row here when a new note lands (e.g. a per-node design history, or figure-design rationale for the seven renderers in `src/viz/`).
