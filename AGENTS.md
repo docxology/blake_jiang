@@ -8,7 +8,7 @@ This directory houses the `blake_jiang` research project: a multi-section schola
 
 ### 1. Layering
 
-- **No internal infrastructure layer.** The package imports only the standard library plus `matplotlib`, `networkx`, `numpy`, `scipy`, and `pyyaml`; logging uses the standard-library `logging` module.
+- **Logging** uses the repository's [standalone logger factory](infrastructure/core/logging/utils.py), which implements the Template logging interface with the standard library. Third-party dependencies are declared in [`pyproject.toml`](pyproject.toml).
 - **Domain logic** lives in `src/`:
   - `convergence.py` — the twelve-node convergence analysis between Jiang and Friedman/Blake.
   - `quotations.py` — authoritative quotation registry with timestamps and sources.
