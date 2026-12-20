@@ -14,7 +14,8 @@ The analysis writes `output/data/manuscript_injection.json` with the convergence
 summary, fourfold mapping, and illustrative model metrics. The figure command
 writes seven illustrations in both light and dark variants under
 `output/figures/`. The [canonical manuscript](manuscript/README.md) embeds the
-seven light variants. The calculations illustrate the paper's model and the
+seven light variants. Generate them in the same checkout you link to Template.
+The renderer reads those files from that checkout's `output/figures/` directory. The calculations illustrate the paper's model and the
 quoted source attributions are documented in [quotation provenance](quotation_provenance.md).
 
 ## Render the manuscript

@@ -1,6 +1,6 @@
 # Blake, Jiang, and the Architecture of Intelligence
 
-**Publication:** Blake, Jiang, and the Architecture of Intelligence — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.18600041](https://doi.org/10.5281/zenodo.18600041) · [Cite this work](CITATION.cff)
+**Publication** — Daniel Ari Friedman, *The Architecture of False Gods: William Blake, Professor Jiang, and the Active Inference Corrective to Single Vision*. [Zenodo v1, May 12, 2026](https://doi.org/10.5281/zenodo.20144984) · [Repository citation metadata](CITATION.cff)
 
 **A rapid-publication, AI-augmented scholarly response to Professor Jiang Xueqin's *Game Theory #24: The AI Apocalypse* (12 May 2026), triangulating Jiang's contemporary commentary on artificial intelligence with William Blake's perceptual diagnostics of the 1790s and Karl Friston's Active Inference framework.**
 
@@ -46,8 +46,8 @@ the pinned render recipe to build the current PDF and HTML.
 ```bibtex
 @misc{friedman_blake_jiang_2026,
   author = {Friedman, Daniel Ari},
-  title = {Blake, Jiang, and the Architecture of Intelligence:
-           A Rapid-Publication Response to {Game Theory \#24: The AI Apocalypse}},
+  title = {The Architecture of False Gods: William Blake, Professor Jiang,
+           and the {Active Inference} Corrective to Single Vision},
   year = {2026},
   month = may,
   day = {12},
