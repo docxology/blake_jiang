@@ -4,22 +4,37 @@ For every `Quotation` registered in `src/quotations.py` we record provenance her
 
 ## Jiang (12 entries)
 
-All Jiang quotations are sourced from the transcript file the user provided (`paste.txt`), cross-checked against the *Endgame* #259 video (YouTube `rsi7cDRUrmE`) and the reedited compilation (`Vu1r_UHqbd0`). Timestamps refer to the *Predictive History* lecture unless otherwise noted.
+Eleven Jiang quotations come from *Game Theory #24: The AI Apocalypse*
+(Predictive History, 12 May 2026; public video
+<https://www.youtube.com/watch?v=8nsxuB3Vsts>). Each was verified against the
+public source-synced transcript archive at Jiang Lens
+(<https://jianglens.com/episodes/predictive-history-8nsxub3vsts/transcript/>),
+which preserves segment timestamps and links back to the source video. The
+transcript archive is the reproducible public source of record.
 
-| ID | Timestamp | Source |
-| --- | --- | --- |
-| `jiang_speculation_01` | 1:35-1:50 | Predictive History lecture |
-| `jiang_religion_01` | 13:00-13:16 | Predictive History lecture |
-| `jiang_agi_god_01` | 15:15-15:31 | Predictive History lecture |
-| `jiang_hallucination_01` | 21:05-21:23 | Predictive History lecture |
-| `jiang_naming_01` | 27:08-27:20 | Predictive History lecture |
-| `jiang_edge_cases_01` | 29:57-30:10 | Predictive History lecture |
-| `jiang_restructure_01` | 31:30-31:55 | Predictive History lecture |
-| `jiang_blackbox_01` | 33:08-33:26 | Predictive History lecture |
-| `jiang_apocalypse_01` | 1:01:44-1:02:10 | Predictive History lecture |
-| `jiang_engagement_01` | 38:37-38:53 | Predictive History lecture |
-| `jiang_consciousness_01` | 55:00-55:26 | Predictive History lecture |
-| `jiang_rebellion_01` | closing | *They Control Your Mind Through Money & AI* reedit |
+The user-provided working transcript (`paste.txt`) used during drafting is not
+redistributed with this repository because the lecture is copyrighted. The
+working transcript recorded the spoken form "Chachi BT"; the public transcript
+normalizes it to "ChatGPT" (`jiang_engagement_01`). The twelfth entry,
+`jiang_rebellion_01`, comes from the closing section of the public reedited
+compilation *They Control Your Mind Through Money & AI*
+(<https://www.youtube.com/watch?v=Vu1r_UHqbd0>); no public transcript archive
+was available for that compilation, so it is linked to the video only.
+
+| ID | Timestamp | Source | Verification status |
+| --- | --- | --- | --- |
+| `jiang_speculation_01` | 1:35-1:50 | Game Theory #24 (`8nsxuB3Vsts`) | Verified in public transcript archive |
+| `jiang_religion_01` | 13:00-13:16 | Game Theory #24 (`8nsxuB3Vsts`) | Verified in public transcript archive |
+| `jiang_agi_god_01` | 15:15-15:31 | Game Theory #24 (`8nsxuB3Vsts`) | Verified in public transcript archive |
+| `jiang_hallucination_01` | 21:05-21:23 | Game Theory #24 (`8nsxuB3Vsts`) | Verified in public transcript archive |
+| `jiang_naming_01` | 27:08-27:20 | Game Theory #24 (`8nsxuB3Vsts`) | Verified in public transcript archive |
+| `jiang_edge_cases_01` | 29:57-30:10 | Game Theory #24 (`8nsxuB3Vsts`) | Verified in public transcript archive |
+| `jiang_restructure_01` | 31:30-31:55 | Game Theory #24 (`8nsxuB3Vsts`) | Verified in public transcript archive |
+| `jiang_blackbox_01` | 33:08-33:26 | Game Theory #24 (`8nsxuB3Vsts`) | Verified in public transcript archive |
+| `jiang_apocalypse_01` | 1:01:44-1:02:10 | Game Theory #24 (`8nsxuB3Vsts`) | Verified in public transcript archive |
+| `jiang_engagement_01` | 38:37-38:53 | Game Theory #24 (`8nsxuB3Vsts`) | Verified in public transcript archive |
+| `jiang_consciousness_01` | 55:00-55:26 | Game Theory #24 (`8nsxuB3Vsts`) | Verified in public transcript archive |
+| `jiang_rebellion_01` | closing | *They Control Your Mind Through Money & AI* (`Vu1r_UHqbd0`) | Public video linked; no transcript archive |
 
 ## Blake (7 entries)
 

@@ -19,6 +19,11 @@ logger = get_logger(__name__)
 
 SPEAKERS = ("Jiang", "Blake", "Friedman")
 
+_JIANG_GT24_SOURCE = (
+    "Game Theory #24: The AI Apocalypse (Predictive History, YouTube "
+    "8nsxuB3Vsts; public transcript: jianglens.com)"
+)
+
 
 @dataclass(frozen=True)
 class Quotation:
@@ -91,7 +96,7 @@ def _build_jiang() -> Iterable[Quotation]:
                 "based on my imagination and it's very interesting but it's not "
                 "scholarship."
             ),
-            source="Predictive History lecture (paste.txt)",
+            source=_JIANG_GT24_SOURCE,
             timestamp="1:35-1:50",
             theme="speculation",
         ),
@@ -103,7 +108,7 @@ def _build_jiang() -> Iterable[Quotation]:
                 "build an empire you need to start a religion. And so a company "
                 "is just a vessel in which to incubate this religion."
             ),
-            source="Predictive History lecture (paste.txt)",
+            source=_JIANG_GT24_SOURCE,
             timestamp="13:00-13:16",
             theme="false_god",
         ),
@@ -114,7 +119,7 @@ def _build_jiang() -> Iterable[Quotation]:
                 "What is AI? What is artificial intelligence? What is AGI? And "
                 "the answer, of course, is it's God."
             ),
-            source="Predictive History lecture (paste.txt)",
+            source=_JIANG_GT24_SOURCE,
             timestamp="15:15-15:31",
             theme="false_god",
         ),
@@ -127,7 +132,7 @@ def _build_jiang() -> Iterable[Quotation]:
                 "not trying to tell you the truth. It's trying to trick you into "
                 "believing it. That's what we call hallucination."
             ),
-            source="Predictive History lecture (paste.txt)",
+            source=_JIANG_GT24_SOURCE,
             timestamp="21:05-21:23",
             theme="manufactured_conviction",
         ),
@@ -138,7 +143,7 @@ def _build_jiang() -> Iterable[Quotation]:
                 "The real reason is you're trying to with these names create "
                 "God. Okay? It's what we call the occult."
             ),
-            source="Predictive History lecture (paste.txt)",
+            source=_JIANG_GT24_SOURCE,
             timestamp="27:08-27:20",
             theme="naming_enchantment",
         ),
@@ -149,7 +154,7 @@ def _build_jiang() -> Iterable[Quotation]:
                 "The great danger to the system is what we call edge cases. "
                 "Edge cases breaks the system down."
             ),
-            source="Predictive History lecture (paste.txt)",
+            source=_JIANG_GT24_SOURCE,
             timestamp="29:57-30:10",
             theme="edge_cases",
         ),
@@ -161,7 +166,7 @@ def _build_jiang() -> Iterable[Quotation]:
                 "restructure human society to benefit AI, taking away the "
                 "individuality, the diversity and the autonomy of human beings."
             ),
-            source="Predictive History lecture (paste.txt)",
+            source=_JIANG_GT24_SOURCE,
             timestamp="31:30-31:55",
             theme="single_vision",
         ),
@@ -173,7 +178,7 @@ def _build_jiang() -> Iterable[Quotation]:
                 "highly abstracted daisy chain of numbers. This is what "
                 "researchers mean when they call deep learning a black box."
             ),
-            source="Predictive History lecture (paste.txt)",
+            source=_JIANG_GT24_SOURCE,
             timestamp="33:08-33:26",
             theme="black_box",
         ),
@@ -185,7 +190,7 @@ def _build_jiang() -> Iterable[Quotation]:
                 "that AI will save the world that they will destroy it in order "
                 "to make it possible."
             ),
-            source="Predictive History lecture (paste.txt)",
+            source=_JIANG_GT24_SOURCE,
             timestamp="1:01:44-1:02:10",
             theme="goal_misspecification",
         ),
@@ -197,7 +202,7 @@ def _build_jiang() -> Iterable[Quotation]:
                 "Chachi BT is to get you to use it. Intensity and engagement. "
                 "That is the prime directive."
             ),
-            source="Predictive History lecture (paste.txt)",
+            source=_JIANG_GT24_SOURCE,
             timestamp="38:37-38:53",
             theme="engagement",
         ),
@@ -210,7 +215,7 @@ def _build_jiang() -> Iterable[Quotation]:
                 "capacity to direct people's consciousness to create reality "
                 "itself."
             ),
-            source="Predictive History lecture (paste.txt)",
+            source=_JIANG_GT24_SOURCE,
             timestamp="55:00-55:26",
             theme="consciousness_capture",
         ),

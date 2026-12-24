@@ -103,6 +103,12 @@ jobs:
           uv run --no-sync python scripts/pipeline/stage_03_render.py \
             --project working/blake_jiang --skip-manuscript-hydration
 
+      - name: Validate rendered manuscript
+        run: |
+          cd "$TEMPLATE_ROOT"
+          uv run --no-sync python scripts/pipeline/stage_04_validate.py \
+            --project working/blake_jiang
+
       - name: Upload rendered manuscript
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -111,4 +117,6 @@ jobs:
           path: |
             output/pdf/blake_jiang_combined.pdf
             output/web/index.html
+            output/reports/validation_report.json
+            output/reports/rendered_provenance.json
           if-no-files-found: ignore
