@@ -7,12 +7,15 @@ Run these commands from the project root after completing the
 | --- | --- | --- |
 | `uv run python -m scripts.analyze` | [`scripts.analyze.main(output_dir=None)`](../../scripts/analyze.py) | `output/data/manuscript_injection.json` |
 | `uv run python -m scripts.generate_figures` | [`scripts.generate_figures.main(output_dir=None)`](../../scripts/generate_figures.py) | 14 PNGs in `output/figures/` |
+| `uv run python -m scripts.validate_manuscript` | [`scripts.validate_manuscript.main(manuscript_dir=None, figures_dir=None)`](../../scripts/validate_manuscript.py) | Validation summary on stdout; exit code 0 on success, 1 on failure |
 
-Both functions take a `pathlib.Path` when overriding the output directory
-programmatically. They create that directory as needed and print the absolute
-paths they write. The analysis returns one path. Figure generation returns
-a list in render order, with light then dark for each figure. The module
-commands use their defaults and offer no command-line directory option.
+All three functions accept `pathlib.Path` arguments when overriding the
+default directories programmatically. The analysis and figure commands create
+their output directory as needed and print the absolute paths they write. The
+analysis returns one path. Figure generation returns a list in render order,
+with light then dark for each figure. The validation command returns a process
+exit code. The module commands use their defaults and offer no command-line
+directory option.
 
 ## Individual figures
 

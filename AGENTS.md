@@ -15,13 +15,14 @@ This directory houses the `blake_jiang` research project: a multi-section schola
   - `generative_model.py` — Active-Inference-style metrics: prior dominance, precision allocation, fourfold balance.
   - `fourfold.py` — Four Zoas as factorized generative-model factors.
   - `manuscript.py` — manuscript injection data builder.
+  - `manuscript_validation.py` — citation, link, and figure-reference checks for the canonical manuscript.
   - `viz/` — programmatic figure engine.
 - **Tests** live in `tests/` (zero-mock, real I/O, real numerical computation).
 - **Orchestration** lives in `scripts/` (thin, importing from `src/`).
 
 ### 2. Thin Orchestrators
 
-`scripts/analyze.py` and `scripts/generate_figures.py` MUST NOT contain analytical logic. They import from `src.*` and write serialized outputs to `output/`.
+`scripts/analyze.py`, `scripts/generate_figures.py`, and `scripts/validate_manuscript.py` MUST NOT contain analytical logic. They import from `src.*` and write serialized outputs or exit codes.
 
 ### 3. Zero-Mock Testing
 
@@ -38,9 +39,10 @@ blake_jiang/
 │   ├── generative_model.py   Precision dynamics, Newton's Sleep metric
 │   ├── fourfold.py           Four-Zoas factorized model
 │   ├── manuscript.py         Injection-data builder
+│   ├── manuscript_validation.py  Citation, link, and figure-reference checks
 │   └── viz/                  Programmatic figure engine
 ├── tests/                    Zero-mock test suite (>=90 % cov target)
-├── scripts/                  analyze.py + generate_figures.py
+├── scripts/                  analyze.py + generate_figures.py + validate_manuscript.py
 ├── docs/                      Maintained guides and scholarly notes
 │   └── manuscript/            12 ordered Markdown sections + config + bib
 ├── output/                   Disposable working outputs (created on demand)

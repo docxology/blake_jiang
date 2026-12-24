@@ -36,7 +36,7 @@ Sections are processed in lexicographic order; the leading two-digit prefix is t
 
 ## When extending
 
-- Add a new section between `09_conclusion.md` and `99_references.md` (e.g., `08a_appendix.md`) to keep the conclusion (`09_conclusion.md`) followed by glossary/references.
+- Add a new section with a prefix that sorts where it belongs in the lexicographic order — for example, `11_appendix.md` sorts between `10_glossary.md` and `99_references.md`, keeping the conclusion (`09_conclusion.md`) followed by the glossary and references.
 - New citation: add a BibTeX entry, give it a kebab-case key, and reference it as `[@key]`.
 - New quoted Blake / Jiang / Friedman line: register the `Quotation` in `../../src/quotations.py` first.
 
