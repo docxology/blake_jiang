@@ -31,10 +31,11 @@ quotation provenance, and [development and rendering instructions](docs/developm
 From the repository root with [uv](https://docs.astral.sh/uv/) installed:
 
 ```bash
-uv sync --extra dev
-uv run python -m scripts.analyze
-uv run python -m scripts.generate_figures
-uv run pytest tests/ --cov=src --cov-fail-under=90
+uv sync --locked --extra dev
+uv run --no-sync python -m scripts.analyze
+uv run --no-sync python -m scripts.generate_figures
+uv run --no-sync python -m scripts.validate_manuscript
+uv run --no-sync pytest tests/ --cov=src --cov-report=term-missing --cov-fail-under=90
 ```
 
 The native commands produce a JSON summary in `output/data/` and 14 PNG files in

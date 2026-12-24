@@ -13,7 +13,18 @@ from .precision_phase import render_precision_phase
 from .timeline import render_timeline
 from .triangulation import render_triangulation
 
+FIGURE_NAMES: tuple[str, ...] = (
+    "triangulation",
+    "convergence_graph",
+    "fourfold_model",
+    "precision_dynamics",
+    "precision_phase",
+    "timeline",
+    "markov_blanket",
+)
+
 __all__ = [
+    "FIGURE_NAMES",
     "render_convergence_graph",
     "render_fourfold_model",
     "render_markov_blanket",

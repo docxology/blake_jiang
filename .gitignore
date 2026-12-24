@@ -20,9 +20,6 @@ venv/
 env/
 ENV/
 
-# uv
-uv.lock
-
 # Pytest / coverage
 .pytest_cache/
 .coverage

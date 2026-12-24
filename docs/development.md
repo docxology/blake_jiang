@@ -4,10 +4,11 @@ Use uv and Python 3.11 or later. From the repository root, install the
 development extra and run the native commands:
 
 ```bash
-uv sync --extra dev
-uv run python -m scripts.analyze
-uv run python -m scripts.generate_figures
-uv run pytest tests/ --cov=src --cov-fail-under=90
+uv sync --locked --extra dev
+uv run --no-sync python -m scripts.analyze
+uv run --no-sync python -m scripts.generate_figures
+uv run --no-sync python -m scripts.validate_manuscript
+uv run --no-sync pytest tests/ --cov=src --cov-report=term-missing --cov-fail-under=90
 ```
 
 The analysis writes `output/data/manuscript_injection.json` with the convergence

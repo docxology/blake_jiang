@@ -10,6 +10,7 @@
 | --- | --- | --- | --- |
 | `analyze.py` | `src.manuscript.ManuscriptBuilder` | `output/data/manuscript_injection.json` | Builds the manuscript-injection dictionary (12-node summary, fourfold mapping, regime metrics) and serializes it. |
 | `generate_figures.py` | `src.viz` | `output/figures/<name>_<theme>.png` | Renders all 7 figures in light + dark themes (14 PNG files total). |
+| `validate_manuscript.py` | `src.manuscript_validation` | stdout, exit code | Checks citations, links, and generated figure references in the manuscript. |
 | `__init__.py` | — | — | Package marker (empty). |
 
 ## Architecture Rules
