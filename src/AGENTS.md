@@ -14,6 +14,7 @@ This directory holds **all domain logic** for the Blake/Jiang study. By the Two-
 | `generative_model.py` | Active-Inference precision dynamics: Newton's-Sleep ratio, fourfold balance, cleansed-doors score. | `PrecisionAllocation`, `newtons_sleep_metric()`, `fourfold_balance()`, `cleansed_doors_score()`, `canonical_regimes()`, `regime_report()` |
 | `fourfold.py` | The Four Zoas as a factorized generative-model architecture. | `Zoa`, `four_zoas()`, `coordination_matrix()`, `fourfold_to_active_inference_table()` |
 | `manuscript.py` | Manuscript-injection builder; orchestrates the other modules into one serializable dict. | `ManuscriptBuilder` |
+| `manuscript_validation.py` | Citation, link, and figure-reference validation for the canonical manuscript. | `validate_manuscript()`, `bibtex_keys()`, `citation_keys()` |
 | `viz/` | Programmatic figure engine (see `viz/AGENTS.md`). | `render_*` functions |
 
 ## Architecture Rules

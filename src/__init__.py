@@ -13,5 +13,6 @@ __all__ = [
     "generative_model",
     "fourfold",
     "manuscript",
+    "manuscript_validation",
     "viz",
 ]

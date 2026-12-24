@@ -52,10 +52,11 @@ blake_jiang/
 Standalone (this repository checked out on its own; run from the repository root):
 
 ```bash
-uv sync --extra dev
-uv run python -m scripts.analyze
-uv run python -m scripts.generate_figures
-uv run pytest tests/ --cov=src --cov-fail-under=90
+uv sync --locked --extra dev
+uv run --no-sync python -m scripts.analyze
+uv run --no-sync python -m scripts.generate_figures
+uv run --no-sync python -m scripts.validate_manuscript
+uv run --no-sync pytest tests/ --cov=src --cov-fail-under=90
 ```
 
 Use the [development guide](docs/development.md) to render the canonical
