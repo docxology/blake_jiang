@@ -48,6 +48,32 @@ jobs:
           uv run --no-sync pytest tests/
           --cov=src --cov-report=term-missing --cov-fail-under=90
 
+  standard:
+    name: Standard manuscript and metadata checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install locked development environment
+        run: uv sync --locked --extra dev
+
+      - name: Check version consistency
+        run: uv run --no-sync python scripts/check_versioning.py
+
+      - name: Check API docs index
+        run: uv run --no-sync python scripts/check_api_docs.py
+
+      - name: Validate and render standard manuscript surface
+        run: |
+          uv run --no-sync python scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript
+          uv run --no-sync python scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript --check
+
   manuscript:
     name: Manuscript validation and render
     runs-on: ubuntu-latest
@@ -65,17 +91,6 @@ jobs:
 
       - name: Verify lockfile is current
         run: uv lock --check
-
-      - name: Check version consistency
-        run: uv run --no-sync python scripts/check_versioning.py
-
-      - name: Check API docs index
-        run: uv run --no-sync python scripts/check_api_docs.py
-
-      - name: Validate and render standard manuscript surface
-        run: |
-          uv run --no-sync python scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript
-          uv run --no-sync python scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript --check
 
       - name: Run analysis
         run: uv run --no-sync python -m scripts.analyze
