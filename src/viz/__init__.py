@@ -13,6 +13,8 @@ from .precision_phase import render_precision_phase
 from .timeline import render_timeline
 from .triangulation import render_triangulation
 
+__version__ = "1.0.0"
+
 FIGURE_NAMES: tuple[str, ...] = (
     "triangulation",
     "convergence_graph",

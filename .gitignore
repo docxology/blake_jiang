@@ -30,6 +30,7 @@ coverage.xml
 
 # Disposable working outputs. Historical files already tracked stay in Git.
 output/
+output/manuscript/
 
 # OS
 .DS_Store

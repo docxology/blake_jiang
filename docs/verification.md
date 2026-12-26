@@ -1,17 +1,35 @@
-# Verification record — blake_jiang
+# Verification — blake_jiang
 
-## Local commands
+Run these checks from a clean checkout at the commit under review:
 
 ```bash
-python -m pytest -q
+uv sync --locked --extra dev
+uv run --no-sync python scripts/check_versioning.py
+uv run --no-sync python -m scripts.analyze
+uv run --no-sync python -m scripts.generate_figures
+uv run --no-sync python -m scripts.validate_manuscript
+uv run --no-sync pytest tests/ --cov=src --cov-report=term-missing --cov-fail-under=90
+uv run --no-sync python scripts/check_api_docs.py
+uv run --no-sync python scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript
+uv run --no-sync python scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript --check
 ```
 
-## Expectations
+| Surface | Verified by |
+| --- | --- |
+| Tests | `uv run --no-sync pytest tests/ --cov=src --cov-report=term-missing --cov-fail-under=90` |
+| Version consistency | `uv run --no-sync python scripts/check_versioning.py` (pyproject `1.0.0`, `src/viz.__version__`, `CITATION.cff`, newest `CHANGELOG.md` heading) |
+| Analysis and figures | `scripts.analyze`, `scripts.generate_figures`, and `scripts.validate_manuscript` |
+| API docs | `uv run --no-sync python scripts/check_api_docs.py` checks `docs/api/index.md` mentions the public package modules |
+| Manuscript sources | sections listed in `docs/manuscript/config.yaml` exist, are non-empty, and contain no unresolved placeholders |
+| Manuscript rendering | `scripts/render_manuscript.py` writes Markdown/HTML plus the deterministic SHA-256 `output/manuscript/render_manifest.json`; `--check` verifies sources and outputs match the manifest |
+| Documentation | `docs/` pages and local links resolve; `scripts.validate_manuscript` checks manuscript links |
+| CI | `.github/workflows/ci.yml` runs the test matrix, analysis, figure generation, manuscript validation, version check, standard render/check, and the pinned Template PDF/HTML render |
 
-- Run the commands above on the exact commit under review.
-- Record exact commands and results in PR descriptions and [CHANGELOG.md](../CHANGELOG.md).
-- Keep documentation links valid and release metadata consistent across `pyproject.toml`/`package.json`, `CITATION.cff`, `CHANGELOG.md` and `codemeta.json`.
+## Expected results
 
-## API index check
+- The 9 test modules in `tests/` pass with the 90% coverage gate.
+- The analysis writes `output/data/manuscript_injection.json`; figure generation writes 14 PNGs in `output/figures/`; manuscript validation exits 0.
+- `scripts/check_versioning.py`, `scripts/check_api_docs.py`, the standard render commands, and `render_manuscript.py --check` all exit 0.
+- The historical version 1 PDF at `blake_jiang_DAF_v1_05-12-2026.pdf` is unchanged; `output/manuscript/` is regenerable and ignored by Git.
 
-Run `python scripts/check_api_docs.py` to confirm `docs/api/index.md` lists the public package modules.
+Record exact command output when changing results, figures, or manuscript claims.

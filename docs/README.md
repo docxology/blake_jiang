@@ -5,6 +5,8 @@
 - [Development and rendering](development.md) for installing, testing,
   generating figures, and reproducing the current PDF and HTML.
 - [API reference](api/README.md) for Python models, commands, and figure outputs.
+- [Verification](verification.md) for exact reproducible commands and expected results.
+- [Guides](guides/getting-started.md) for setup, testing, manuscript rendering, and releases.
 - [Documentation assets](assets/README.md) for the tracked overview diagram.
 - [Methodology](methodology.md) for the scope and limits of the comparison.
 - [Quotation provenance](quotation_provenance.md) for the sources behind the
