@@ -1,4 +1,4 @@
-# AGENTS.md — `blake_jiang-private`
+# AGENTS.md — `blake_jiang`
 
 ## Directory Overview
 
