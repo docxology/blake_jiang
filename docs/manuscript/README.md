@@ -28,6 +28,18 @@ and pinned renderer](../development.md) to regenerate the figures and build the
 combined PDF and HTML. The [original May 12 PDF](../../blake_jiang_DAF_v1_05-12-2026.pdf)
 is the published historical artifact.
 
+The repository-standard offline render validates the sources and `files` list
+and writes Markdown/HTML plus a deterministic manifest under the ignored
+`output/manuscript/` directory:
+
+```bash
+uv run --no-sync python scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript
+uv run --no-sync python scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript --check
+```
+
+`--check` verifies `render_manifest.json` digests against the sources and
+outputs; rendered files are regenerable and never hand-edited.
+
 ## Tone
 
 - Open scholarly publication register; not journalistic, not academic-jargon-heavy.

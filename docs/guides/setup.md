@@ -1,9 +1,16 @@
 # Setup and quickstart — blake_jiang
 
-Follow the installation and usage section in [README.md](../../README.md).
+Install the locked development environment from the repository root with
+[uv](https://docs.astral.sh/uv/) and run the native pipeline:
 
 ```bash
-python -m pytest -q
+uv sync --locked --extra dev
+uv run --no-sync python -m scripts.analyze
+uv run --no-sync python -m scripts.generate_figures
+uv run --no-sync python -m scripts.validate_manuscript
+uv run --no-sync pytest tests/ --cov=src --cov-report=term-missing --cov-fail-under=90
 ```
 
-See [docs/verification.md](../verification.md) for the full validation record.
+See [../development.md](../development.md) for the pinned manuscript PDF/HTML
+render and [docs/verification.md](../verification.md) for the full validation
+record.

@@ -3,7 +3,7 @@
 paper:
   title: "The Architecture of False Gods"
   subtitle: "William Blake, Professor Jiang, and the Active Inference Corrective to Single Vision"
-  version: "1.0"
+  version: "1.0.0"
   date: "2026-05-12"
 
 authors:
@@ -12,6 +12,20 @@ authors:
     email: "daniel@activeinference.institute"
     affiliation: "Active Inference Institute"
     corresponding: true
+
+files:
+  - "00_abstract.md"
+  - "01_introduction.md"
+  - "02_jiang_diagnosis.md"
+  - "03_blake_architecture.md"
+  - "04_synthesis.md"
+  - "05_twelve_nodes.md"
+  - "06_cooperation_off_ramp.md"
+  - "07_critical_assessment.md"
+  - "08_implications.md"
+  - "09_conclusion.md"
+  - "10_glossary.md"
+  - "99_references.md"
 
 publication:
   doi: "10.5281/zenodo.20144984"
