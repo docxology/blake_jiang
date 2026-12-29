@@ -48,6 +48,20 @@ def test_total_and_distribution_sum_to_one() -> None:
         assert p == pytest.approx(0.25)
 
 
+def test_distribution_preserves_balance_when_total_overflows() -> None:
+    alloc = PrecisionAllocation(1e308, 1e308, 1e308, 1e308)
+    dist = alloc.as_distribution()
+    assert dist == pytest.approx((0.25,) * 4, abs=1e-15)
+    assert sum(dist) == pytest.approx(1.0, abs=1e-15)
+    assert fourfold_balance(alloc) == pytest.approx(log(4.0), abs=1e-15)
+    assert cleansed_doors_score(alloc) == pytest.approx(0.75, abs=1e-15)
+
+
+def test_distribution_preserves_ratios_and_zeros_at_large_scale() -> None:
+    alloc = PrecisionAllocation(1e308, 5e307, 0.0, 5e307)
+    assert alloc.as_distribution() == pytest.approx((0.5, 0.25, 0.0, 0.25), abs=1e-15)
+
+
 def test_newtons_sleep_metric_parity_at_eden() -> None:
     eden = PrecisionAllocation(2.5, 2.5, 2.5, 2.5)
     # prior / (sum of three non-prior) = 2.5 / 7.5

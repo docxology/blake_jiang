@@ -18,7 +18,7 @@ src/
 ## What lives where
 
 - **Quotation registry** is in `quotations.py`. If you need to add or correct a quotation, edit it there — never re-quote in manuscript markdown without registering it.
-- **Numerical metrics** for the Newton's-Sleep / Cleansed-Doors / Fourfold-Balance argument live in `generative_model.py`. Tests assert exact bounds on these metrics; do not change the formulas without updating tests.
+- **Numerical metrics** for the Newton's-Sleep / Cleansed-Doors / Fourfold-Balance argument live in `generative_model.py`. Use `PrecisionAllocation.as_distribution()` for channel shares. It scales by the largest channel so the shares remain valid even when the raw `total()` exceeds the floating-point range. Update the numerical tests when changing a formula.
 - **Convergence nodes** link Jiang/Blake/Friedman quotations to formal counterparts in Active Inference. Each node references three quotation IDs by string; `validate_nodes_against_registry` enforces consistency at build time.
 
 ## Local sanity check
