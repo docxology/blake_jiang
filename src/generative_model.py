@@ -64,14 +64,18 @@ class PrecisionAllocation:
         )
 
     def as_distribution(self) -> tuple[float, float, float, float]:
-        """Return precisions normalized to a probability simplex."""
-        z = self.total()
-        return (
-            self.prior_precision / z,
-            self.sensory_precision / z,
-            self.affective_precision / z,
-            self.imaginative_precision / z,
+        """Normalize finite channels even if their unscaled sum overflows."""
+        weights = (
+            self.prior_precision,
+            self.sensory_precision,
+            self.affective_precision,
+            self.imaginative_precision,
         )
+        # Validation guarantees a positive maximum and a scaled sum in [1, 4].
+        scale = max(weights)
+        prior, sensory, affective, imaginative = (w / scale for w in weights)
+        z = prior + sensory + affective + imaginative
+        return prior / z, sensory / z, affective / z, imaginative / z
 
 
 def newtons_sleep_metric(alloc: PrecisionAllocation) -> float:
