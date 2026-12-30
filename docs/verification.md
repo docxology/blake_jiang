@@ -33,3 +33,11 @@ uv run --no-sync python scripts/render_manuscript.py --root . --formats md,html 
 - The historical version 1 PDF at `blake_jiang_DAF_v1_05-12-2026.pdf` is unchanged; `output/manuscript/` is regenerable and ignored by Git.
 
 Record exact command output when changing results, figures, or manuscript claims.
+
+## Public repository metadata
+
+Run `python -m pytest -q tests/test_public_metadata.py` in the development
+environment. The test reads both TOML files in `.docxology/`. The manifest
+uses the public repository name for both identifiers and leaves attribution
+empty. The plain lock has no recipients or sealed files. Review any new
+fields or files for public disclosure before extending these checks.
