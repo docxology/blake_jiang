@@ -1,6 +1,7 @@
 # API index — `blake_jiang`
 
-Version `1.0.0`. Detailed signatures and behavior live in
+For the development version, see the [changelog](../../CHANGELOG.md).
+Detailed signatures and behavior live in
 [models.md](models.md) and [commands-and-rendering.md](commands-and-rendering.md).
 
 ## Research models (`src/`)

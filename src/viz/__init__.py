@@ -13,7 +13,7 @@ from .precision_phase import render_precision_phase
 from .timeline import render_timeline
 from .triangulation import render_triangulation
 
-__version__ = "1.0.0"
+__version__ = "2026.12.30"
 
 FIGURE_NAMES: tuple[str, ...] = (
     "triangulation",

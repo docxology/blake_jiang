@@ -49,6 +49,13 @@ blake_jiang/
 └── blake_jiang_DAF_v1_05-12-2026.pdf   Rendered manuscript PDF (v1, 2026-05-12)
 ```
 
+## Maintenance
+
+- Keep secrets out of tracked files. Never force-push or move existing tags.
+- Never bypass failing checks. Never edit generated artifacts by hand.
+- Follow the [release guide](docs/guides/versioning-and-releases.md) when
+  changing working versions. Preserve the historical PDF and its DOI.
+
 ## Execution
 
 Standalone (this repository checked out on its own; run from the repository root):

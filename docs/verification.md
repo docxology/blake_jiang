@@ -17,7 +17,8 @@ uv run --no-sync python scripts/render_manuscript.py --root . --formats md,html 
 | Surface | Verified by |
 | --- | --- |
 | Tests | `uv run --no-sync pytest tests/ --cov=src --cov-report=term-missing --cov-fail-under=90` |
-| Version consistency | `uv run --no-sync python scripts/check_versioning.py` (pyproject `1.0.0`, `src/viz.__version__`, `CITATION.cff`, newest `CHANGELOG.md` heading) |
+| Version consistency | `uv run --no-sync python scripts/check_versioning.py` (package version, `src/viz.__version__`, `CITATION.cff`, first numbered changelog heading) |
+| Development and publication history | [Version tests](../tests/test_versioning.py) compare the package, lock, CodeMeta, citation and working manuscript and check the original publication references |
 | Analysis and figures | `scripts.analyze`, `scripts.generate_figures`, and `scripts.validate_manuscript` |
 | API docs | `uv run --no-sync python scripts/check_api_docs.py` checks `docs/api/index.md` mentions the public package modules |
 | Manuscript sources | sections listed in `docs/manuscript/config.yaml` exist, are non-empty, and contain no unresolved placeholders |

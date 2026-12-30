@@ -12,4 +12,5 @@
 - Keep documentation links resolvable from the repository tree.
 - Preserve existing scientific results and release artifacts unless the change explicitly updates and re-verifies them.
 - Do not commit generated caches, build output, secrets or private data.
+- Follow the [release checklist](docs/guides/versioning-and-releases.md) before publishing.
 - Cite and license contributions consistently with [CITATION.cff](CITATION.cff) and [LICENSE](LICENSE).

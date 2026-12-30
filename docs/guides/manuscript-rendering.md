@@ -2,13 +2,17 @@
 
 The canonical manuscript lives in `docs/manuscript/`:
 
-- `config.yaml` — paper title, subtitle, version `1.0.0`, author, publication
+- `config.yaml` — paper title, subtitle, development version, author, publication
   metadata, and the ordered `files` list of the 12 sections
 - `references.bib` — bibliography
 - the 12 ordered sections from `00_abstract.md` through `99_references.md`
 - `preamble.md` — LaTeX preamble declarations
 - `figures/` — figure registry notes; generated light PNGs live under
   `output/figures/`
+
+The working title page gives the essay's writing date and identifies the
+development copy. Use the [historical citation](versioning-and-releases.md#historical-citations)
+for the original Zenodo paper.
 
 ## Standard offline render
 
