@@ -15,7 +15,7 @@ Zero-mock test suite for the Blake/Jiang project. Coverage floor: **≥ 90 %** o
 | `test_fourfold.py` | 6 | Four Zoas canonical set, unique faculties, six pair-wise coordination entries, full Active-Inference table. |
 | `test_manuscript.py` | 7 | `ManuscriptBuilder` shape & ordering invariants (sleep metric > eden, eden cleansed-doors > sleep). |
 | `test_manuscript_validation.py` | 10 | Citation keys resolve against `references.bib`, relative links and figures resolve, and the validation script returns 0/1 exit codes. |
-| `test_viz_figures.py` | 3 | Every renderer writes a non-trivial PNG in light + dark variants; parent dirs auto-created (15 parametrized cases). |
+| `test_viz_figures.py` | 4 | PNG export, directory creation and label clearance on real light and dark figures (23 cases). |
 | `test_analyze_script.py` | 3 | `scripts/analyze.py` writes expected keys, is idempotent, creates output dirs. |
 | `test_generate_figures_script.py` | 2 | `scripts/generate_figures.py` produces all 14 PNGs (7 renderers × 2 themes). |
 | `test_public_metadata.py` | 1 | The manifest and lock disclose only public metadata. |

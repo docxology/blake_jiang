@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from textwrap import fill
 
 import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
@@ -13,6 +14,11 @@ from .core import COLORS, MIN_FONT, apply_style, save_and_close
 
 def render_convergence_graph(output_path: Path, dark: bool = False) -> None:
     """Render the 12 thematic convergence nodes as horizontal bands."""
+    fig = _figure(dark)
+    save_and_close(output_path, dark=dark, fig=fig)
+
+
+def _figure(dark: bool) -> plt.Figure:
     nodes = build_nodes()
 
     fig, ax = plt.subplots(figsize=(16, 13), constrained_layout=True)
@@ -61,7 +67,7 @@ def render_convergence_graph(output_path: Path, dark: bool = False) -> None:
         ax.text(
             0.7,
             y,
-            node.name,
+            fill(node.name, width=34, break_on_hyphens=False),
             ha="left",
             va="center",
             fontsize=MIN_FONT + 1,
@@ -82,9 +88,9 @@ def render_convergence_graph(output_path: Path, dark: bool = False) -> None:
         )
 
         ax.text(
-            7.0,
+            6.9,
             y,
-            node.formal_counterpart,
+            fill(node.formal_counterpart, width=36, break_on_hyphens=False),
             ha="left",
             va="center",
             fontsize=MIN_FONT - 1,
@@ -100,7 +106,7 @@ def render_convergence_graph(output_path: Path, dark: bool = False) -> None:
         va="bottom",
         fontsize=MIN_FONT,
         fontweight="bold",
-        color=COLORS["text_muted"],
+        color=COLORS["text_muted"] if dark else COLORS["primary"],
     )
     ax.text(
         0.7,
@@ -110,7 +116,7 @@ def render_convergence_graph(output_path: Path, dark: bool = False) -> None:
         va="bottom",
         fontsize=MIN_FONT,
         fontweight="bold",
-        color=COLORS["text_muted"],
+        color=COLORS["text_muted"] if dark else COLORS["primary"],
     )
     ax.text(
         5.4,
@@ -120,17 +126,17 @@ def render_convergence_graph(output_path: Path, dark: bool = False) -> None:
         va="bottom",
         fontsize=MIN_FONT,
         fontweight="bold",
-        color=COLORS["text_muted"],
+        color=COLORS["text_muted"] if dark else COLORS["primary"],
     )
     ax.text(
-        7.0,
+        6.9,
         n * row_height - 0.2,
         "Active Inference counterpart",
         ha="left",
         va="bottom",
         fontsize=MIN_FONT,
         fontweight="bold",
-        color=COLORS["text_muted"],
+        color=COLORS["text_muted"] if dark else COLORS["primary"],
     )
 
     legend_patches = [
@@ -150,7 +156,7 @@ def render_convergence_graph(output_path: Path, dark: bool = False) -> None:
     )
 
     ax.set_xlim(-0.1, 10.2)
-    ax.set_ylim(-0.7, n * row_height + 0.4)
+    ax.set_ylim(-1.35, n * row_height + 0.4)
     ax.axis("off")
 
-    save_and_close(output_path, dark=dark, fig=fig)
+    return fig

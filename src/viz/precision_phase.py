@@ -24,6 +24,11 @@ from .core import COLORS, MIN_FONT, apply_style, save_and_close
 
 def render_precision_phase(output_path: Path, dark: bool = False) -> None:
     """Render belief trajectories in (mean, precision) phase space."""
+    fig = _figure(dark)
+    save_and_close(output_path, dark=dark, fig=fig)
+
+
+def _figure(dark: bool) -> plt.Figure:
     fig, ax = plt.subplots(figsize=(12, 9), constrained_layout=True)
     apply_style(fig, ax, dark=dark)
 
@@ -56,6 +61,8 @@ def render_precision_phase(output_path: Path, dark: bool = False) -> None:
         ),
     ]
 
+    # Reserve space inside the axes for the three starting labels.
+    ax.set_xlim(left=-0.55, right=evidence.mean + 0.25)
     for label, prior, color in regimes:
         traj = simulate_belief_trajectory(prior, evidence, steps=10)
         means = [b.mean for b in traj]
@@ -76,7 +83,10 @@ def render_precision_phase(output_path: Path, dark: bool = False) -> None:
         ax.annotate(
             "prior",
             xy=(means[0], precisions[0]),
-            xytext=(means[0] - 0.6, precisions[0] + 0.4),
+            xytext=(-10, 0),
+            textcoords="offset points",
+            ha="right",
+            va="center",
             fontsize=MIN_FONT - 2,
             color=color,
         )
@@ -139,4 +149,4 @@ def render_precision_phase(output_path: Path, dark: bool = False) -> None:
         fontstyle="italic",
     )
 
-    save_and_close(output_path, dark=dark, fig=fig)
+    return fig

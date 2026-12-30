@@ -9,6 +9,8 @@ All notable changes to this project are documented here.
 - Add a public repository manifest and a test that checks for accidental attribution or private file references.
 
 ### Fixed
+
+- Separate overlapping labels, markers and legends in the timeline, Four Zoas diagram, precision trajectories and convergence table in both color themes.
 - Preserve precision shares and fourfold balance when large finite weights overflow their raw sum.
 
 ## [2026.12.30] (planned)
