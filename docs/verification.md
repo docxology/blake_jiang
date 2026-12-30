@@ -27,7 +27,7 @@ uv run --no-sync python scripts/render_manuscript.py --root . --formats md,html 
 
 ## Expected results
 
-- The 9 test modules in `tests/` pass with the 90% coverage gate.
+- All test modules in `tests/` pass with the 90% coverage gate.
 - The analysis writes `output/data/manuscript_injection.json`; figure generation writes 14 PNGs in `output/figures/`; manuscript validation exits 0.
 - `scripts/check_versioning.py`, `scripts/check_api_docs.py`, the standard render commands, and `render_manuscript.py --check` all exit 0.
 - The historical version 1 PDF at `blake_jiang_DAF_v1_05-12-2026.pdf` is unchanged; `output/manuscript/` is regenerable and ignored by Git.
