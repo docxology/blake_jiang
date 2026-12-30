@@ -13,7 +13,7 @@ The suite uses real inputs and enforces 90% coverage of `src/` with `--cov-fail-
 - **`test_fourfold.py`** — exactly four Zoas with unique faculties; six pair-wise coordination entries; full Active-Inference role table.
 - **`test_manuscript.py`** — `ManuscriptBuilder` produces all expected keys; Newton's-Sleep regime scores worse than the Eden regime on every health metric.
 - **`test_manuscript_validation.py`** — citation keys resolve against `references.bib`, relative links and image references point at real files, embedded figures are among the generated light figures, and the validation script returns 0/1 exit codes.
-- **`test_viz_figures.py`** — every renderer writes a non-empty PNG in both light and dark themes; renderers create their parent directories.
+- **`test_viz_figures.py`** — every renderer writes light and dark PNGs and creates parent directories. Layout tests measure text, markers, legends and boxes at 200 DPI.
 - **`test_analyze_script.py`** + **`test_generate_figures_script.py`** — the thin orchestrators in `../scripts/` actually produce the expected artifacts.
 
 ## Run it

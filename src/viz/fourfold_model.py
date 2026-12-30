@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from textwrap import fill
 
 import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
@@ -13,9 +14,9 @@ from .core import COLORS, MIN_FONT, apply_style, save_and_close
 
 _POSITIONS = {
     "Urizen": (0.5, 0.85),
-    "Luvah": (0.85, 0.5),
+    "Luvah": (0.84, 0.5),
     "Tharmas": (0.5, 0.15),
-    "Urthona": (0.15, 0.5),
+    "Urthona": (0.16, 0.5),
 }
 
 _ROLE_COLORS = {
@@ -28,6 +29,11 @@ _ROLE_COLORS = {
 
 def render_fourfold_model(output_path: Path, dark: bool = False) -> None:
     """Render the Four Zoas with their Active Inference role labels."""
+    fig = _figure(dark)
+    save_and_close(output_path, dark=dark, fig=fig)
+
+
+def _figure(dark: bool) -> plt.Figure:
     fig, ax = plt.subplots(figsize=(14, 13), constrained_layout=True)
     apply_style(fig, ax, dark=dark)
 
@@ -55,12 +61,13 @@ def render_fourfold_model(output_path: Path, dark: bool = False) -> None:
     ax.text(
         centre[0],
         centre[1] - 0.06,
-        "Albion\n(unified inferring system)",
+        "Albion\n(unified inferring\nsystem)",
         ha="center",
         va="top",
         fontsize=MIN_FONT + 1,
         fontweight="bold",
         color=COLORS["accent"],
+        backgroundcolor=ax.get_facecolor(),
     )
 
     for name, pos in _POSITIONS.items():
@@ -71,24 +78,24 @@ def render_fourfold_model(output_path: Path, dark: bool = False) -> None:
             color=color,
             linewidth=2.2,
             alpha=0.7,
+            zorder=0,
         )
         ax.add_patch(
             mpatches.FancyBboxPatch(
-                (pos[0] - 0.21, pos[1] - 0.085),
-                0.42,
-                0.17,
-                boxstyle="round,pad=0.04",
+                (pos[0] - 0.145, pos[1] - 0.095),
+                0.29,
+                0.19,
+                boxstyle="round,pad=0.025",
                 linewidth=2.4,
                 edgecolor=color,
                 facecolor=COLORS["box_fill_dark"] if dark else COLORS["box_fill_light"],
-                alpha=0.96,
             )
         )
         z = zoas[name]
         ax.text(
             pos[0],
             pos[1] + 0.045,
-            f"{name} — {z.faculty}",
+            fill(f"{name} — {z.faculty}", width=30, break_on_hyphens=False),
             ha="center",
             va="center",
             fontsize=MIN_FONT + 1,
@@ -97,14 +104,13 @@ def render_fourfold_model(output_path: Path, dark: bool = False) -> None:
         )
         ax.text(
             pos[0],
-            pos[1] - 0.025,
-            z.active_inference_role,
+            pos[1] - 0.04,
+            fill(z.active_inference_role, width=32, break_on_hyphens=False),
             ha="center",
             va="center",
             fontsize=MIN_FONT - 2,
             fontstyle="italic",
             color=COLORS["text_light"] if dark else "#1f2937",
-            wrap=True,
         )
 
     legend_patches = [
@@ -123,7 +129,7 @@ def render_fourfold_model(output_path: Path, dark: bool = False) -> None:
 
     ax.text(
         0.5,
-        0.02,
+        -0.04,
         'Healthy inference = coordinated Zoas.  Newton\'s Sleep = Urizen dominates.',
         ha="center",
         va="bottom",
@@ -133,7 +139,7 @@ def render_fourfold_model(output_path: Path, dark: bool = False) -> None:
     )
 
     ax.set_xlim(-0.02, 1.02)
-    ax.set_ylim(0.0, 1.02)
+    ax.set_ylim(-0.15, 1.02)
     ax.axis("off")
 
-    save_and_close(output_path, dark=dark, fig=fig)
+    return fig
