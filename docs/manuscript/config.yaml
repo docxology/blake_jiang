@@ -1,10 +1,11 @@
 # Blake & Jiang — Architecture of Intelligence Manuscript Configuration
 
+manuscript_dir: docs/manuscript
 paper:
   title: "The Architecture of False Gods"
   subtitle: "William Blake, Professor Jiang, and the Active Inference Corrective to Single Vision"
-  version: "1.0.0"
-  date: "2026-05-12"
+  version: "2026.12.30"
+  date: "Essay written May 12, 2026 (development copy)"
 
 authors:
   - name: "Daniel Ari Friedman"
@@ -27,12 +28,10 @@ files:
   - "10_glossary.md"
   - "99_references.md"
 
+# Zenodo v1 (2026-05-12, DOI 10.5281/zenodo.20144984) is cited in README.md.
 publication:
-  doi: "10.5281/zenodo.20144984"
-  journal: "Zenodo"
-  volume: ""
-  pages: ""
-  year: "2026"
+  release_status: unreleased
+  repository_url: "https://github.com/docxology/blake_jiang"
 
 render:
   formats:

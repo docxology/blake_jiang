@@ -1,8 +1,11 @@
 # `tests/` — Zero-Mock Test Suite
 
-Zero-mock suite across 9 test files; coverage floor ≥ 90 % of `src/`, enforced by `--cov-fail-under=90`.
+The suite uses real inputs and enforces 90% coverage of `src/` with `--cov-fail-under=90`.
 
 ## What we test
+
+- **`test_versioning.py`** checks the software version, manuscript metadata and historical citation boundaries.
+- **`test_public_metadata.py`** checks that the public manifest and lock contain no private attribution.
 
 - **`test_quotations.py`** — the registry of 25 attributed quotations is immutable, speaker-whitelisted, indexable by id / speaker / theme.
 - **`test_convergence.py`** — the twelve thematic convergence nodes exist, validate against the registry, and each references exactly one Jiang + Blake + Friedman quote.

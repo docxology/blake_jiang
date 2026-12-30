@@ -1,6 +1,6 @@
 # Documentation index
 
-Index of the tracked documentation for `blake_jiang` (`v1.0.0`).
+Index of the tracked documentation for `blake_jiang` on the development branch.
 
 | Document | Purpose |
 | --- | --- |

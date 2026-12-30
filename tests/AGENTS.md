@@ -18,6 +18,8 @@ Zero-mock test suite for the Blake/Jiang project. Coverage floor: **≥ 90 %** o
 | `test_viz_figures.py` | 3 | Every renderer writes a non-trivial PNG in light + dark variants; parent dirs auto-created (15 parametrized cases). |
 | `test_analyze_script.py` | 3 | `scripts/analyze.py` writes expected keys, is idempotent, creates output dirs. |
 | `test_generate_figures_script.py` | 2 | `scripts/generate_figures.py` produces all 14 PNGs (7 renderers × 2 themes). |
+| `test_public_metadata.py` | 1 | The manifest and lock disclose only public metadata. |
+| `test_versioning.py` | 2 | The working version agrees across files and the original essay retains its identity. |
 
 ## Zero-Mock Policy
 

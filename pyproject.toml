@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "blake_jiang"
-version = "1.0.0"
+version = "2026.12.30"
 description = "William Blake, Professor Jiang, and the Architecture of Intelligence — a rapid-publication AI-augmented scholarly response to Game Theory #24: The AI Apocalypse (12 May 2026)"
 readme = "README.md"
 authors = [
