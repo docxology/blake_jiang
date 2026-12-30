@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Add a public repository manifest and a test that checks for accidental attribution or private file references.
+
 ### Fixed
 - Preserve precision shares and fourfold balance when large finite weights overflow their raw sum.
 
