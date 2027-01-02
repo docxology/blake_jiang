@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- Require Python 3.14 or newer and exercise 3.14 and 3.15 in CI with uv 0.14.0.
+
 ### Added
 
 - Add a public repository manifest and a test that checks for accidental attribution or private file references.

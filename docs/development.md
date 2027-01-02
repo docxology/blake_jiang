@@ -1,6 +1,6 @@
 # Development and rendering
 
-Use uv and Python 3.11 or later. From the repository root, install the
+Use uv 0.14.0 and Python 3.14 or later. From the repository root, install the
 development extra and run the native commands:
 
 ```bash
