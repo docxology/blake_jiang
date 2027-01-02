@@ -64,6 +64,11 @@ dev = [
 "Prior Work (Zenodo Doors)" = "https://zenodo.org/records/18600041"
 "Prior Work (Zenodo Pragmatism)" = "https://zenodo.org/records/18807971"
 
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src", "src.*", "infrastructure", "infrastructure.*"]
+namespaces = false
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
