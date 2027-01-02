@@ -1,5 +1,8 @@
 # Blake and Jiang API reference
 
+Run `python scripts/check_api_docs.py --write` to refresh the public declarations
+and `python scripts/check_api_docs.py` to check them against the source.
+
 Use [the development guide](../development.md) to install dependencies and
 run the project from its checkout. Its command-line entry points are Python
 modules. The repository does not define an HTTP service.
