@@ -48,6 +48,24 @@ jobs:
           uv run --no-sync pytest tests/
           --cov=src --cov-report=term-missing --cov-fail-under=90
 
+      - name: Verify documented imports from the installed wheel
+        if: matrix.python-version == '3.12'
+        run: |
+          wheel_dir="$RUNNER_TEMP/blake-jiang-wheel"
+          uv build --wheel --out-dir "$wheel_dir"
+          uv pip install --python .venv/bin/python --reinstall --no-deps "$wheel_dir"/*.whl
+          cd "$RUNNER_TEMP"
+          "$GITHUB_WORKSPACE/.venv/bin/python" -I - <<'PY'
+          import sys
+          from pathlib import Path
+
+          from infrastructure.core.logging import utils
+          from src import convergence, viz
+
+          for module in (utils, convergence, viz):
+              assert Path(module.__file__).is_relative_to(sys.prefix), module.__file__
+          PY
+
   standard:
     name: Standard manuscript and metadata checks
     runs-on: ubuntu-latest
